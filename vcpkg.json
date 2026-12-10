@@ -1,0 +1,6 @@
+{
+  "name": "advent-code-26",
+  "dependencies":[
+    "gtest"
+  ]
+}

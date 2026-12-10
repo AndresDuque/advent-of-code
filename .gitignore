@@ -1,0 +1,31 @@
+# CMake build output and generated compilation databases
+/build/
+/build-*/
+/cmake-build-*/
+/CMakeFiles/
+/CMakeCache.txt
+/cmake_install.cmake
+/CTestTestfile.cmake
+/Testing/
+/compile_commands.json
+
+# Machine-specific CMake presets and vcpkg dependencies
+/CMakeUserPresets.json
+/vcpkg_installed/
+
+# Local editor state
+/.vs/
+/.cache/
+*.swp
+*.swo
+*~
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini

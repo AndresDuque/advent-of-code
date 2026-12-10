@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.30)
+project(advent_code_26 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+
+
+add_library(${PROJECT_NAME} STATIC)
+
+target_sources(${PROJECT_NAME}
+    PRIVATE
+    src/AdventCode.cpp)
+
+target_include_directories(${PROJECT_NAME}
+    PUBLIC
+    ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+
+enable_testing()
+add_subdirectory(test)
+
+
