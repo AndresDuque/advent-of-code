@@ -4,7 +4,7 @@
 
 namespace advent_code {
 
-std::vector<string> readNumber(std::ifstream file) {
+std::vector<std::string> readNumber(std::ifstream file) {
   std::cout << "readNumber" << std::endl;
   return {"hello"};
 }

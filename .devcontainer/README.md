@@ -45,7 +45,24 @@ container before recreating it. For subsequent starts, omit
 `--remove-existing-container`.
 
 Build and test using the commands above from Neovim's `:terminal`.
-Neovim uses Ubuntu's packaged version and starts without your host configuration.
+Neovim 0.11.5 is installed with
+[`ADQSoftware/nvim-cpp-cmake-config`](https://github.com/ADQSoftware/nvim-cpp-cmake-config)
+at `/home/vscode/.config/nvim`. The config revision is pinned by
+`NVIM_CONFIG_REF` in the Dockerfile, and its locked plugins are installed during
+the image build.
+
+The container sets `CC=clang` and `CXX=clang++` and adapts the config's Windows
+formatter path to `clang-format`. It also includes ripgrep and fd for searching.
+Select the `container` preset with `:CMakeSelectConfigurePreset`, then use
+`:CMakeGenerate` and `:CMakeBuild`.
+
+Optional commands referenced by the config (such as `lazygit`, `codelldb`, and
+`claude`) require separate installation. Use a Nerd Font in your host terminal
+for NvChad's icons.
+
+To update the config, change `NVIM_CONFIG_REF` and rebuild the container.
+Edits made directly to the config inside a running container are local to that
+container; commit and push them to the config repository to preserve them.
 
 For C++ language support, configure your Neovim LSP client to launch `clangd`
 with `--compile-commands-dir=build/container`, and generate its compilation database:
