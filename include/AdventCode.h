@@ -1,22 +1,21 @@
 #pragma once
 
 #include <fstream>
-#include <string>
 #include <unordered_map>
-#include <vector>
 
 namespace advent_code {
 
-using StringMapAppearance = std::unordered_map<std::string, int>;
+enum class Frequency { Least, Most };
+using StringMapAppearance = std::unordered_map<int, int>;
 
 /**
  * @brief function to read file line by line.
  */
-std::vector<std::string> readNumber(std::ifstream file);
+StringMapAppearance readNumber(std::ifstream file);
 
 /**
- * @brief function to return the sum of the most repeated elements
+ * @brief function to return the multiplication of the most repeated elements
  */
-int sumOfTopThree(StringMapAppearance dataMap);
+template <Frequency mode> int multOfThree(StringMapAppearance &dataMap);
 
 } // namespace advent_code
