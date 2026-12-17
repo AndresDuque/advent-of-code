@@ -1,6 +1,7 @@
 {
   "name": "advent-code-26",
-  "dependencies":[
+  "dependencies": [
     "gtest"
-  ]
+  ],
+  "builtin-baseline": "bb3e70af7137ae518be7b21d12635ed1735342df"
 }
